@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import "./style.css";
 
 const bengaliDigits = "০১২৩৪৫৬৭৮৯";
@@ -40,8 +40,8 @@ function App() {
   };
   const [time, setTime] = useState(getTime);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [showWelcome, setShowWelcome] = useState(true);
   const [galleryYear, setGalleryYear] = useState("2026");
+  const [headerVisible, setHeaderVisible] = useState(true);
   const [selectedPhoto, setSelectedPhoto] = useState(null);
   useEffect(() => {
     const timer = setInterval(() => setTime(getTime()), 1000);
@@ -56,15 +56,23 @@ function App() {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [selectedPhoto]);
   useEffect(() => {
-    const welcomeTimer = setTimeout(() => setShowWelcome(false), 8000);
-    return () => clearTimeout(welcomeTimer);
+    let previousY = window.scrollY;
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+      if (currentY < 40) setHeaderVisible(true);
+      else if (currentY > previousY + 4) setHeaderVisible(false);
+      else if (currentY < previousY - 4) setHeaderVisible(true);
+      previousY = currentY;
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
   const closeMenu = () => setMenuOpen(false);
 
   return <>
-    {showWelcome && <div className="welcome-strip" role="status" aria-live="polite"><p>জয় জগন্নাথ <span>✦</span> মাইতি পাড়া সর্বজনীন রথযাত্রায় আপনাকে স্বাগত</p></div>}
-    <header className="site-header">
+    <header className={headerVisible ? "site-header" : "site-header header-hidden"}>
       <a className="brand" href="#home" aria-label="মাইতি পাড়া রথযাত্রা — বাড়ি"><img className="brand-logo" src="/originallogo.jpeg" alt="মাইতি পাড়া সর্বজনীন রথযাত্রার লোগো" /></a>
+      <div className="header-welcome" role="status" aria-live="polite"><p><span>🚩</span><span>জয়</span><span>জগন্নাথ</span><span>🚩</span><span>মাইতি</span><span>পাড়া</span><span>সার্বজনীন</span><span>রথযাত্রা</span><span>উৎসব</span></p></div>
       <button className="menu-toggle" aria-label="মেনু খুলুন" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "✕" : "☰"}</button>
       <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="প্রধান নেভিগেশন">
         <a href="#home" onClick={closeMenu}>প্রচ্ছদ</a><a href="#utsab" onClick={closeMenu}>উৎসব</a><a href="#tradition" onClick={closeMenu}>ঐতিহ্য</a><a href="#gallery" onClick={closeMenu}>স্মৃতি</a><a href="#history" onClick={closeMenu}>আমাদের কথা</a><a className="nav-cta" href="#schedule" onClick={closeMenu}>উৎসবের দিনগুলি <span>↗</span></a>
@@ -103,14 +111,3 @@ function App() {
 }
 
 export default App;
-
-
-
-
-
-
-
-
-
-
-
