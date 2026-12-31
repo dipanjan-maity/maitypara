@@ -58,7 +58,7 @@ function App() {
 
   return <>
     <header className="site-header">
-      <a className="brand" href="#home" aria-label="মাইতি পাড়া রথযাত্রা — বাড়ি"><img className="brand-logo" src="/logo.jpg" alt="মাইতি পাড়া সর্বজনীন রথযাত্রার লোগো" /></a>
+      <a className="brand" href="#home" aria-label="মাইতি পাড়া রথযাত্রা — বাড়ি"><img className="brand-logo" src="/originallogo.jpeg" alt="মাইতি পাড়া সর্বজনীন রথযাত্রার লোগো" /></a>
       <button className="menu-toggle" aria-label="মেনু খুলুন" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "✕" : "☰"}</button>
       <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="প্রধান নেভিগেশন">
         <a href="#home" onClick={closeMenu}>প্রচ্ছদ</a><a href="#utsab" onClick={closeMenu}>উৎসব</a><a href="#tradition" onClick={closeMenu}>ঐতিহ্য</a><a href="#gallery" onClick={closeMenu}>স্মৃতি</a><a href="#history" onClick={closeMenu}>আমাদের কথা</a><a className="nav-cta" href="#schedule" onClick={closeMenu}>উৎসবের দিনগুলি <span>↗</span></a>
@@ -92,11 +92,12 @@ function App() {
       <section className="invite"><div className="invite-inner"><p className="eyebrow light"><span /> এসো, একসাথে পথ চলি</p><h2>রথের দড়িতে<br /><em>হাত রাখবেন তো?</em></h2><p>আপনার উপস্থিতিতেই পূর্ণ হবে আমাদের উৎসব।</p><a className="button button-gold" href="mailto:namaskar@maitipara.org?subject=রথযাত্রায়%20যোগদান">যোগাযোগ করুন <span>↗</span></a><div className="invite-mandala" aria-hidden="true">✺</div></div></section>
     </main>
 
-    {selectedPhoto && <div className="lightbox" role="presentation" onClick={() => setSelectedPhoto(null)}><div className="lightbox-panel" role="dialog" aria-modal="true" aria-label={selectedPhoto.alt} onClick={(event) => event.stopPropagation()}><button className="lightbox-close" type="button" onClick={() => setSelectedPhoto(null)} aria-label="বন্ধ করুন">×</button><img src={selectedPhoto.src} alt={selectedPhoto.alt} /><p>{selectedPhoto.caption}<span> · {bn(selectedPhoto.year)}</span></p></div></div>}    <footer className="footer"><a className="brand footer-brand" href="#home"><img className="brand-logo" src="/logo.jpg" alt="মাইতি পাড়া সর্বজনীন রথযাত্রার লোগো" /></a><p>ভক্তিতে বাঁধা, ভালোবাসায় গড়া।</p><a className="back-top" href="#home">উপরে ফিরুন ↑</a><div className="footer-bottom"><span>© ২০২৭ মাইতি পাড়া সর্বজনীন রথযাত্রা</span><span>জয় জগন্নাথ 🙏</span></div></footer>
+    {selectedPhoto && <div className="lightbox" role="presentation" onClick={() => setSelectedPhoto(null)}><div className="lightbox-panel" role="dialog" aria-modal="true" aria-label={selectedPhoto.alt} onClick={(event) => event.stopPropagation()}><button className="lightbox-close" type="button" onClick={() => setSelectedPhoto(null)} aria-label="বন্ধ করুন">×</button><img src={selectedPhoto.src} alt={selectedPhoto.alt} /><p>{selectedPhoto.caption}<span> · {bn(selectedPhoto.year)}</span></p></div></div>}    <footer className="footer"><a className="brand footer-brand" href="#home"><img className="brand-logo" src="/originallogo.jpeg" alt="মাইতি পাড়া সর্বজনীন রথযাত্রার লোগো" /></a><p>ভক্তিতে বাঁধা, ভালোবাসায় গড়া।</p><a className="back-top" href="#home">উপরে ফিরুন ↑</a><div className="footer-bottom"><span>© ২০২৭ মাইতি পাড়া সর্বজনীন রথযাত্রা</span><span>জয় জগন্নাথ 🙏</span></div></footer>
   </>;
 }
 
 export default App;
+
 
 
 
