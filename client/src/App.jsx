@@ -40,6 +40,7 @@ function App() {
   };
   const [time, setTime] = useState(getTime);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showWelcome, setShowWelcome] = useState(true);
   const [galleryYear, setGalleryYear] = useState("2026");
   const [selectedPhoto, setSelectedPhoto] = useState(null);
   useEffect(() => {
@@ -54,9 +55,14 @@ function App() {
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [selectedPhoto]);
+  useEffect(() => {
+    const welcomeTimer = setTimeout(() => setShowWelcome(false), 8000);
+    return () => clearTimeout(welcomeTimer);
+  }, []);
   const closeMenu = () => setMenuOpen(false);
 
   return <>
+    {showWelcome && <div className="welcome-strip" role="status" aria-live="polite"><p>জয় জগন্নাথ <span>✦</span> মাইতি পাড়া সর্বজনীন রথযাত্রায় আপনাকে স্বাগত</p></div>}
     <header className="site-header">
       <a className="brand" href="#home" aria-label="মাইতি পাড়া রথযাত্রা — বাড়ি"><img className="brand-logo" src="/originallogo.jpeg" alt="মাইতি পাড়া সর্বজনীন রথযাত্রার লোগো" /></a>
       <button className="menu-toggle" aria-label="মেনু খুলুন" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "✕" : "☰"}</button>
@@ -97,6 +103,7 @@ function App() {
 }
 
 export default App;
+
 
 
 
